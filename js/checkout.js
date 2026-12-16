@@ -1,25 +1,23 @@
-// Checkout, page 6
-// checkout.js
-// checkout.css
+// js/checkout.js
 
-import { clearCart } from "./cart-utils.js";
+import { clearCart, calculateCartTotal } from './cart-utils.js';
 
-document.addEventListener("DOMContentLoaded", () => {
-  const totalText = document.getElementById("cart-total");
+document.addEventListener('DOMContentLoaded', () => {
+  const totalText = document.getElementById('cart-total');
   if (totalText) {
     const total = calculateCartTotal();
     totalText.textContent = total.toFixed(2);
   }
 
   // handle Buy Now Button
-  const buyNowBtn = document.getElementById("buyNowBtn");
-  const errorMessage = document.getElementById("formErrorMessage");
+  const buyNowBtn = document.getElementById('buyNowBtn');
+  const errorMessage = document.getElementById('formErrorMessage');
 
   if (buyNowBtn) {
-    buyNowBtn.addEventListener("click", (e) => {
+    buyNowBtn.addEventListener('click', (e) => {
       // 1) Grab all required inputs
       const requiredInputs = document.querySelectorAll(
-        ".payment-form input[required], .address-form input[required]"
+        '.payment-form input[required], .address-form input[required]',
       );
 
       let allValid = true;
@@ -27,56 +25,56 @@ document.addEventListener("DOMContentLoaded", () => {
       requiredInputs.forEach((input) => {
         if (!input.value.trim()) {
           allValid = false;
-          input.classList.add("input-error"); // add a red border if empty
+          input.classList.add('input-error'); // add a red border if empty
         }
       });
 
       if (!allValid) {
         e.preventDefault(); // Stop navigation to success.html
-        errorMessage.classList.remove("hidden");
+        errorMessage.classList.remove('hidden');
         return;
       }
 
       // 2) If valid - proceed with checkout
-      errorMessage.classList.add("hidden"); // hide message if valid
+      errorMessage.classList.add('hidden'); // hide message if valid
       clearCart(); // clear cart before/when navigating to success.html
     });
 
     // Remove error highlight when user starts typing
     const requiredInputs = document.querySelectorAll(
-      ".payment-form input[required], .address-form input[required]"
+      '.payment-form input[required], .address-form input[required]',
     );
 
     requiredInputs.forEach((input) => {
-      input.addEventListener("input", () => {
+      input.addEventListener('input', () => {
         if (input.value.trim()) {
-          input.classList.remove("input-error");
+          input.classList.remove('input-error');
         }
       });
     });
   }
 });
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
   const paymentRadios = document.querySelectorAll(
-    'input[name="payment-method"]'
+    'input[name="payment-method"]',
   );
-  const cardFields = document.querySelector(".card-fields");
-  const paypalFields = document.querySelector(".paypal-fields");
-  const bankFields = document.querySelector(".bank-fields");
+  const cardFields = document.querySelector('.card-fields');
+  const paypalFields = document.querySelector('.paypal-fields');
+  const bankFields = document.querySelector('.bank-fields');
 
   // Show card fields by default (Credit card is checked in HTML)
-  cardFields.classList.remove("hidden");
-  paypalFields.classList.add("hidden");
-  bankFields.classList.add("hidden");
+  cardFields.classList.remove('hidden');
+  paypalFields.classList.add('hidden');
+  bankFields.classList.add('hidden');
 
   paymentRadios.forEach((radio) => {
-    radio.addEventListener("change", () => {
+    radio.addEventListener('change', () => {
       // show/hide sections based on button clicked
       if (radio.checked) {
-        cardFields.classList.toggle("hidden", radio.value !== "card");
-        paypalFields.classList.toggle("hidden", radio.value !== "paypal");
-        bankFields.classList.toggle("hidden", radio.value !== "bank");
+        cardFields.classList.toggle('hidden', radio.value !== 'card');
+        paypalFields.classList.toggle('hidden', radio.value !== 'paypal');
+        bankFields.classList.toggle('hidden', radio.value !== 'bank');
       }
     });
   });

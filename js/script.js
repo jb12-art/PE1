@@ -1,26 +1,24 @@
-// script.js
-// Uses shared cart-utils.js for cart logic.
-// PE1 - API Endpoint Online Shop.
-// Connected to Home page.
+// js/script.js
+
 // script.js is styled in product-box.css
 
 // Import shared cart-function
-import { isUserLoggedIn, updateBasketDisplay } from "./cart-utils.js";
+import { updateBasketDisplay } from './cart-utils.js';
 
-const API_URL = "https://v2.api.noroff.dev/online-shop";
+const API_URL = 'https://v2.api.noroff.dev/online-shop';
 
 // ------ DOM refs -------
-const container = document.querySelector("#productContainer");
-const loadingIndicator = document.querySelector("#loadingIndicator"); // loading message
+const container = document.querySelector('#productContainer');
+const loadingIndicator = document.querySelector('#loadingIndicator'); // loading message
 
 // Carousel Banner
-const carousel = document.querySelector("#carousel");
-const prevBtn = document.querySelector("#prevBtn");
-const nextBtn = document.querySelector("#nextBtn");
+const carousel = document.querySelector('#carousel');
+const prevBtn = document.querySelector('#prevBtn');
+const nextBtn = document.querySelector('#nextBtn');
 
 // Toggle basket dropdown
-const basketToggle = document.getElementById("basketToggle");
-const basketDropdown = document.getElementById("basketDropdown");
+const basketToggle = document.getElementById('basketToggle');
+const basketDropdown = document.getElementById('basketDropdown');
 
 // ---- State ----
 let allProducts = []; // store all products globally
@@ -29,41 +27,41 @@ let currentIndex = 0;
 
 // show/hide 'Login to add products to cart' text
 // show email/username + logout button
-document.addEventListener("DOMContentLoaded", () => {
-  const userBox = document.getElementById("userBox");
-  const helpText = document.querySelector(".help-text");
-  const regLogDiv = document.querySelector(".register-login-div");
+document.addEventListener('DOMContentLoaded', () => {
+  const userBox = document.getElementById('userBox');
+  const helpText = document.querySelector('.help-text');
+  const regLogDiv = document.querySelector('.register-login-div');
 
-  const accessToken = localStorage.getItem("accessToken");
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const accessToken = localStorage.getItem('accessToken');
+  const userData = JSON.parse(localStorage.getItem('user'));
 
   if (accessToken && userData) {
-    if (helpText) helpText.style.display = "none";
-    if (regLogDiv) regLogDiv.style.display = "none";
+    if (helpText) helpText.style.display = 'none';
+    if (regLogDiv) regLogDiv.style.display = 'none';
 
-    userBox.classList.remove("hidden");
+    userBox.classList.remove('hidden');
     userBox.innerHTML = `
     <span class="welcome-text">Hi, ${userData.name || userData.email}</span>
     <button id="logoutBtn" class="logout-btn">Sign out</button>
   `;
 
     // Logout Handler
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById('logoutBtn').addEventListener('click', () => {
       // Clear session data
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("user");
-      localStorage.removeItem("cart");
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('user');
+      localStorage.removeItem('cart');
 
       // small delay for UX (shows button feedback before reload)
-      document.getElementById("logoutBtn").textContent = "Signing out...";
+      document.getElementById('logoutBtn').textContent = 'Signing out...';
       setTimeout(() => {
         window.location.reload();
       }, 500);
     });
   } else {
     // Not logged in - show register/login buttons
-    if (regLogDiv) regLogDiv.style.display = "flex";
-    if (userBox) userBox.classList.add("hidden");
+    if (regLogDiv) regLogDiv.style.display = 'flex';
+    if (userBox) userBox.classList.add('hidden');
   }
 });
 
@@ -72,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // =======================
 async function fetchAndCreateProducts() {
   try {
-    loadingIndicator.classList.remove("hidden"); // show 'Loading products.' message if API products is loading.
+    loadingIndicator.classList.remove('hidden'); // show 'Loading products.' message if API products is loading.
     const response = await fetch(API_URL);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -86,17 +84,17 @@ async function fetchAndCreateProducts() {
     // Render top banner carousel (3 latest)
     displayCarousel(allProducts); // moved here so it only runs on success
   } catch (err) {
-    console.error("Error fetching products:", err);
+    console.error('Error fetching products:', err);
     container.innerHTML =
       "<p class='error-message'>Failed to load products. Please refresh the page or try again later.</p>"; // styles in, product.css
-    // show a fallback error in the carousel too
+    // show a fallback error in the carousel
 
     if (carousel) {
       carousel.innerHTML =
         "<p class='error-message'>Error: No banner available.</p>";
     }
   } finally {
-    loadingIndicator.classList.add("hidden"); // Hide loading
+    loadingIndicator.classList.add('hidden'); // Hide loading
   }
 }
 
@@ -104,44 +102,44 @@ async function fetchAndCreateProducts() {
 // Product grid rendering
 // =======================
 function displayProducts(products) {
-  container.innerHTML = ""; // Clear previous products
+  container.innerHTML = ''; // Clear previous products
 
   products.forEach((product) => {
-    const box = document.createElement("div");
-    const image = document.createElement("img");
-    const imageLink = document.createElement("a");
-    const content = document.createElement("div");
-    const title = document.createElement("h2");
-    const price = document.createElement("p");
+    const box = document.createElement('div');
+    const image = document.createElement('img');
+    const imageLink = document.createElement('a');
+    const content = document.createElement('div');
+    const title = document.createElement('h2');
+    const price = document.createElement('p');
 
-    box.className = "box";
-    image.className = "image";
-    content.className = "content";
-    title.className = "title";
-    price.className = "price";
+    box.className = 'box';
+    image.className = 'image';
+    content.className = 'content';
+    title.className = 'title';
+    price.className = 'price';
 
     // Image, with alt text describing the product
-    const imgUrl = product?.image?.url || "";
+    const imgUrl = product?.image?.url || '';
     image.src = imgUrl;
-    image.alt = `View details for ${product.title || "this product"}`;
+    image.alt = `View details for ${product.title || 'this product'}`;
 
     // Wrap grid product image in a link
     imageLink.href = `./product/product.html?id=${product.id}`;
     imageLink.appendChild(image);
 
     // Title link to specific product page
-    const titleLink = document.createElement("a");
+    const titleLink = document.createElement('a');
     titleLink.href = `./product/product.html?id=${product.id}`;
-    titleLink.textContent = product.title || "Untitled product";
+    titleLink.textContent = product.title || 'Untitled product';
     title.appendChild(titleLink);
 
     // Price vs discounted-price
     if (product.discountedPrice && product.discountedPrice < product.price) {
       price.innerHTML = `<span class="old-price">$${Number(
-        product.price
+        product.price,
       ).toFixed(2)}</span>
   <span class="discounted-price">$${Number(product.discountedPrice).toFixed(
-    2
+    2,
   )}</span>`;
     } else {
       price.textContent = `$${Number(product.price || 0).toFixed(2)}`;
@@ -161,46 +159,46 @@ function displayProducts(products) {
 function displayCarousel(products) {
   if (!carousel) return;
 
-  carousel.innerHTML = "";
+  carousel.innerHTML = '';
 
   // Take the last 3 products (treating "latest" as the last in the array)
   latestProducts = Array.isArray(products) ? products.slice(-3) : [];
 
   if (latestProducts.length === 0) {
-    carousel.innerHTML = "<p>No products to show.</p>";
+    carousel.innerHTML = '<p>No products to show.</p>';
     return;
   }
 
   latestProducts.forEach((product) => {
-    const box = document.createElement("div");
-    box.className = "carousel-item";
+    const box = document.createElement('div');
+    box.className = 'carousel-item';
 
-    const image = document.createElement("img");
-    image.className = "image";
-    image.src = product?.image?.url || "";
+    const image = document.createElement('img');
+    image.className = 'image';
+    image.src = product?.image?.url || '';
     image.alt = `View details for ${product.title} || "this product"`; // alt text for linked image
 
-    const title = document.createElement("h2");
-    title.className = "title";
-    title.textContent = product.title || "Untitled product";
+    const title = document.createElement('h2');
+    title.className = 'title';
+    title.textContent = product.title || 'Untitled product';
 
-    const price = document.createElement("p");
-    price.className = "price";
+    const price = document.createElement('p');
+    price.className = 'price';
 
     if (product.discountedPrice && product.discountedPrice < product.price) {
       price.innerHTML = `<span class="old-price">$${Number(
-        product.price
+        product.price,
       ).toFixed(2)}</span>
       <span class="discounted-price">$${Number(product.discountedPrice).toFixed(
-        2
+        2,
       )}</span>`;
     } else {
       price.textContent = `$${Number(product.price || 0).toFixed(2)}`;
     }
 
-    const link = document.createElement("a");
-    link.className = "banner-button-detail";
-    link.textContent = "See more details";
+    const link = document.createElement('a');
+    link.className = 'banner-button-detail';
+    link.textContent = 'See more details';
     link.href = `./product/product.html?id=${product.id}`;
 
     // Assemble carousel
@@ -217,7 +215,7 @@ function displayCarousel(products) {
 }
 
 function updateCarousel() {
-  const items = carousel ? carousel.querySelectorAll(".carousel-item") : [];
+  const items = carousel ? carousel.querySelectorAll('.carousel-item') : [];
   if (!items.length) return;
 
   items.forEach((item, index) => {
@@ -227,7 +225,7 @@ function updateCarousel() {
 
 // Prev/Next handlers with looping
 if (prevBtn) {
-  prevBtn.addEventListener("click", () => {
+  prevBtn.addEventListener('click', () => {
     if (!latestProducts.length) return;
     currentIndex =
       (currentIndex - 1 + latestProducts.length) % latestProducts.length;
@@ -236,7 +234,7 @@ if (prevBtn) {
 }
 
 if (nextBtn) {
-  nextBtn.addEventListener("click", () => {
+  nextBtn.addEventListener('click', () => {
     if (!latestProducts.length) return;
     currentIndex = (currentIndex + 1) % latestProducts.length;
     updateCarousel();
@@ -245,12 +243,11 @@ if (nextBtn) {
 
 // ----- Cart / Basket -----
 if (basketToggle && basketDropdown) {
-  basketToggle.addEventListener("click", () => {
-    basketDropdown.classList.toggle("hidden");
+  basketToggle.addEventListener('click', () => {
+    basketDropdown.classList.toggle('hidden');
     updateBasketDisplay();
   });
 }
 
-// Initiate/ start
 fetchAndCreateProducts();
-updateBasketDisplay(); // Refresh dropdown UI
+updateBasketDisplay();
