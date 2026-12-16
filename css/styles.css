@@ -1,17 +1,17 @@
-/* styles.css */
-/* All styles that can be shared is put here */
+/* css/styles.css */
+/* Global shared styles */
 
-@import url("./product-feed-page.css");
-@import url("./product-box.css");
-@import url("./product-detail.css");
-@import url("./cart.css");
-@import url("./checkout.css");
-@import url("./success.css");
+@import url('./product-feed-page.css');
+@import url('./product-box.css');
+@import url('./product-detail.css');
+@import url('./cart.css');
+@import url('./checkout.css');
+@import url('./success.css');
 
 body {
   margin: 0 auto;
   min-height: 100vh;
-  font-family: "Roboto", Arial, Helvetica, sans-serif;
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
   box-sizing: border-box;
 }
 
@@ -20,6 +20,29 @@ body {
   flex-direction: column;
   background-color: rgb(217, 237, 255);
   min-height: 100vh;
+}
+
+.main-page {
+  flex-grow: 1;
+}
+
+header {
+  text-align: center;
+  align-content: center;
+  height: 100px;
+  background-color: #ffcba4;
+}
+
+.logo-text {
+  background-color: #ffcba4;
+  color: rgb(113, 113, 113);
+  margin: 0px;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.link {
+  text-decoration: none;
 }
 
 /* Register */
@@ -45,58 +68,38 @@ body {
   text-align: center;
 }
 
-header {
-  text-align: center;
-  align-content: center;
-  height: 100px;
-  background-color: #ffcba4;
-}
-
-.link {
-  text-decoration: none;
-}
-
-.logo-text {
-  background-color: #ffcba4;
-  color: rgb(113, 113, 113);
-  margin: 0px;
-  font-size: 32px;
-  font-weight: bold;
-}
-
-.main-page {
-  flex-grow: 1;
-}
-
 /* ------- Navigation box -------- */
 
 /* under the hamburger bars */
 .hamburger-icon {
   background-color: lavenderblush;
-}
-
-.fa-bars,
-.hamburger-icon {
+  display: block;
   cursor: pointer;
+  padding: 0 10px;
+  /* width: fit-content; */
 }
 
-nav,
+/* Hide checkbox */
 #menu-checkbox {
   display: none;
 }
 
+/* show nav when hamburger icon is clicked */
 #menu-checkbox:checked ~ nav {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Hide nav on mobile */
 nav {
   position: absolute;
   margin-top: 132px;
-  background: lightgrey;
   left: 0px;
   z-index: 1;
+  display: none;
 }
 
+/* hide hamburger text */
 .mobile-nav-icon {
   display: none;
 }
@@ -111,7 +114,36 @@ nav a {
 }
 
 nav a:hover {
-  background-color: rgb(191, 185, 163);
+  background-color: rgb(255, 240, 179);
+}
+
+.product-detail {
+  background: cornsilk;
+  padding: 10px 20px;
+  margin: 0;
+}
+
+/* Desktop nav */
+@media (min-width: 601px) {
+  /* hide hamburger icon */
+  .hamburger-icon {
+    display: none;
+  }
+
+  /* display nav links side by side */
+  nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    position: static;
+    margin-top: 0;
+    background-color: lavenderblush;
+  }
+
+  nav a {
+    display: inline-block;
+  }
 }
 
 /* Cart/ basket */
@@ -119,7 +151,7 @@ nav a:hover {
   position: relative;
   display: inline-block;
   padding: 10px 20px;
-  width: 200px;
+  width: 110px;
   background-color: lightpink;
 }
 
@@ -140,82 +172,36 @@ nav a:hover {
   font-size: 1rem;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
-  .basket-dropdown {
-    position: absolute;
-    left: 0em; /* this moves the dropdown to the left side */
-    background-color: white;
-    width: 278px;
-    border: 1px solid #000000;
-    z-index: 1000;
-    padding: 10px 10px 10px 14px;
-    margin-top: 10px;
-  }
+/* Desktop */
 
-  .register-back-btn,
-  .register-btn,
-  .login-no-account-btn {
-    padding: 10px 15px;
-    border-radius: 6px;
-    font-size: 15px;
-    border: 1px solid black;
-    cursor: pointer;
-    margin-bottom: 50px;
-  }
-
-  .login-btn-div {
-    margin-bottom: 50px;
-    display: flex;
-    flex-direction: column;
-    max-width: fit-content;
-  }
-
-  .no-account-text {
-    display: contents;
-  }
-
-  .login-btn {
-    padding: 10px 15px;
-    border-radius: 6px;
-    font-size: 15px;
-    border: 1px solid black;
-    cursor: pointer;
-    margin-bottom: 20px;
-  }
+.basket-dropdown {
+  position: absolute;
+  left: 0em; /* this moves the dropdown to the left side */
+  background-color: white;
+  width: 360px;
+  border: 1px solid #000000;
+  z-index: 1000;
+  padding: 10px 10px 10px 15px;
+  margin-top: 10px;
 }
 
-/* Desktop */
-@media (min-width: 601px) {
-  .basket-dropdown {
-    position: absolute;
-    left: 0em; /* this moves the dropdown to the left side */
-    background-color: white;
-    width: 360px;
-    border: 1px solid #000000;
-    z-index: 1000;
-    padding: 10px 10px 10px 15px;
-    margin-top: 10px;
-  }
+.register-back-btn,
+.register-btn,
+.login-btn,
+.login-no-account-btn {
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 15px;
+  border: 1px solid black;
+  cursor: pointer;
+  margin-bottom: 50px;
+}
 
-  .register-back-btn,
-  .register-btn,
-  .login-btn,
-  .login-no-account-btn {
-    padding: 10px 15px;
-    border-radius: 6px;
-    font-size: 15px;
-    border: 1px solid black;
-    cursor: pointer;
-    margin-bottom: 50px;
-  }
-
-  .login-btn-div {
-    margin-bottom: 50px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-  }
+.login-btn-div {
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .basket-dropdown ul {
@@ -294,7 +280,7 @@ h1,
 
 /* styles shared for register.html, login.html, cart.html */
 
-/* ------ (Register.html, page 3) / (Login.html, page 4) ------ */
+/* ------ (Register.html) / (Login.html) ------ */
 .register-container,
 .login-container {
   margin: auto;
@@ -340,7 +326,7 @@ h1,
   height: 25px;
 }
 
-/* (Login.html, page 4) */
+/* (Login.html) */
 .login-btn {
   background-color: rgb(160, 219, 255);
 }
@@ -376,6 +362,7 @@ footer {
   padding: 20px;
   background-color: #ffcba4;
   color: rgb(0, 0, 0);
+  margin-top: 40px;
 }
 
 .footer-container {
@@ -426,4 +413,49 @@ footer {
 .copyright {
   margin-top: 20px;
   font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .basket-dropdown {
+    position: absolute;
+    left: 0em; /* this moves the dropdown to the left side */
+    background-color: white;
+    width: 278px;
+    border: 1px solid #000000;
+    z-index: 1000;
+    padding: 10px 10px 10px 14px;
+    margin-top: 10px;
+  }
+
+  .register-back-btn,
+  .register-btn,
+  .login-no-account-btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 15px;
+    border: 1px solid black;
+    cursor: pointer;
+    margin-bottom: 50px;
+  }
+
+  .login-btn-div {
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    max-width: fit-content;
+  }
+
+  .no-account-text {
+    display: contents;
+  }
+
+  .login-btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 15px;
+    border: 1px solid black;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
 }

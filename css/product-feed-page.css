@@ -1,8 +1,6 @@
-/* Product Feed Page | Home page | Page 1 */
-/* product-feed-page.css is connected with index.html */
-/* Page 1 styles */
+/* css/product-feed-page.css */
 
-/* ----------------------------- Mobile view ---------------------- */
+/* Mobile view */
 /* page 1, Register / Login button */
 .register-login-div {
   margin: auto;
@@ -17,11 +15,11 @@
 }
 
 .register:hover {
-    background-color: rgb(89, 224, 179);
+  background-color: rgb(89, 224, 179);
 }
 
 .register:active {
-    background-color: aquamarine;
+  background-color: aquamarine;
 }
 
 .login {
@@ -29,11 +27,11 @@
 }
 
 .login:hover {
-    background-color: rgb(137, 185, 215);
+  background-color: rgb(137, 185, 215);
 }
 
 .login:active {
-    background-color: rgb(160, 219, 255);
+  background-color: rgb(160, 219, 255);
 }
 
 .register,
@@ -70,7 +68,6 @@
     border-radius: 8px;
     margin-bottom: 40px;
   }
-
 }
 
 /* Desktop */
@@ -87,12 +84,12 @@
   }
 
   .right-arrow,
-.left-arrow {
-  margin: 10px;
-}
+  .left-arrow {
+    margin: 10px;
+  }
 }
 
- .right-arrow,
+.right-arrow,
 .left-arrow {
   background-color: rgb(230, 202, 77);
   padding: 30px 10px;

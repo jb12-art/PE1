@@ -1,6 +1,4 @@
-/* product-box.css| Home page | Page 1 */
-/* Connected to index.html home page */
-/* The product box and what's inside */
+/* css/product-box.css */
 
 /* Mobile: 2 colums */
 /* let images auto-scale */
@@ -124,7 +122,9 @@
   border: 2px solid #000;
   margin-right: 10px;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 
 .add-to-cart-button:hover {
