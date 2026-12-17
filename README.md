@@ -12,9 +12,9 @@ Register and login to add product to cart.
 
 ## To login and use the cart system
 
-Username: jobjo
-Email: jo_bjo@stud.noroff.no
-Password: 12345678
+- Username: jobjo
+- Email: jo_bjo@stud.noroff.no
+- Password: 12345678
 
 ## Features
 
@@ -95,17 +95,14 @@ Product information and user authentication are handled using the Noroff API.
 Product API:
 https://v2.api.noroff.dev/online-shop
 
-Authentication:
-https://v2.api.noroff.dev/auth/
-
 ## Testing
 
 The website was tested using Firefox.
 
 The main functionality includes product browsing, account registration, login, shopping cart functionality and the checkout demonstration.
 
-Note: The checkout is a demonstration flow and does not process real payments.
+Note: The checkout is a demonstration flow and does not process real payments. In the checkout inputs you can type one letter in all of the inputs to get to the last page instead of typing out everything.
 
 ## Author
 
-Project Exam 1 – HotView Labs
+jb12-art
