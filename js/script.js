@@ -81,7 +81,7 @@ async function fetchAndCreateProducts() {
     // Render product grid
     displayProducts(allProducts); // Display all products first.
 
-    // Render top banner carousel (3 latest)
+    // Render top banner carousel (5 latest)
     displayCarousel(allProducts); // moved here so it only runs on success
   } catch (err) {
     console.error('Error fetching products:', err);
@@ -154,15 +154,15 @@ function displayProducts(products) {
   });
 }
 // =====================
-// Carousel (3 latest)
+// Carousel (5 latest)
 // ====================
 function displayCarousel(products) {
   if (!carousel) return;
 
   carousel.innerHTML = '';
 
-  // Take the last 3 products (treating "latest" as the last in the array)
-  latestProducts = Array.isArray(products) ? products.slice(-3) : [];
+  // Take the last 5 products (treating "latest" as the last in the array)
+  latestProducts = Array.isArray(products) ? products.slice(-5) : [];
 
   if (latestProducts.length === 0) {
     carousel.innerHTML = '<p>No products to show.</p>';
