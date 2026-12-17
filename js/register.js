@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       emailError.textContent = 'Email is required.';
       isValid = false;
     } else if (!/^[\w-.]+@stud\.noroff\.no$/.test(email.value)) {
-      emailError.textContent = 'Email must be a valid stud.noroff.no address.';
+      emailError.textContent = 'Email must be a stud.noroff.no address.';
       isValid = false;
     }
 
